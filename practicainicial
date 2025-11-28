@@ -1,0 +1,114 @@
+//ejercicio 1
+//Client side 
+ var calculator = function(a,b){
+  print(a+b)
+  print(a-b)
+  print(a*b)
+  print(a/b)
+};
+
+calculator (5,30)
+
+//Server side
+var a= ee.Number(5);
+var b= ee.Number(30);
+var sum= a.add(b);
+print(sum);
+var rest= a.subtract(b);
+print(rest);
+var divide= a.divide(b);
+print(divide);
+var multiply= a.multiply(b);
+print(multiply);
+
+//Ejercicio 2
+//list, server side
+var year = ee.List(['2000', '2002', '2004', '2006', '2008', '2010', '2012', '2014', '2016', '2018', '2020']);
+print(year);
+
+
+//list, client side
+var years = ['2000', '2001', '2002']
+print (years)
+
+//Ejercicio 3
+var listamodificada = year.set(2, 2005)
+print(listamodificada)
+var segundo = year.get(7)
+print(segundo)
+var nuevalista = year.add(2022)
+print(nuevalista)
+var listasinelemento = year.remove(3)
+print(listasinelemento)
+var listacortada = year.slice(4)
+print(listacortada)
+var listasplice = year.splice(3, 6)
+print(listasplice)
+
+//Ejercicio 4
+var dict= ee.Dictionary( {'name': 'Isabel', 'lastname': 'Guerrero Morgado' , 'birth': '13/10/2002', 'age':'23',
+           'hobbies': ['read', 'eat', 'sleep']});
+print (dict)
+var nombre =  dict.get('name')
+print(nombre)
+var actualizado = dict.set ('favorite food', 'spaghetti')
+print (actualizado)
+var claves = dict.keys ()
+print (claves)
+var valores = dict.values ()
+print (valores)
+
+
+
+
+
+
+
+ var generarNDVIAnual = function(nombreDeRegion, anio, nombreDeCapa) {
+  
+  var fechaInicio = ee.String(anio.toString()).cat('-01-01');
+  var fechaFin = ee.String(anio.toString()).cat('-12-31');
+  
+  var coleccionFiltrada = ee.ImageCollection(ee.ImageCollection("LANDSAT/LC08/C02/T1_L2"))
+    .filterDate(fechaInicio, fechaFin)
+    .filterBounds(nombreDeRegion)
+    .filterMetadata('CLOUD_COVER', 'less_than', 10)
+    var ndviColeccion = coleccionFiltrada.map(function(imagen) {
+    var ndvi = imagen.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI')
+
+    return ndvi;
+  });
+  
+  var ndviPromedio = ndviColeccion.median()
+    .clip(nombreDeRegion);
+    
+  var paleta = [
+    'FFFFFF', 'CE7E45', 'DF923D', 'F1B555', 'FCD163', '99B718', 
+    '74A901', '66A000', '529400', '3E8601', '207401', '056201' 
+  ];
+  
+  Map.addLayer(ndviPromedio, {min: 0, max: 0.8, palette: paleta}, nombreDeCapa);
+  
+  return ndviPromedio;
+};
+
+
+var laHabana = ee.Geometry.Rectangle({
+  coords: [-82.60, 22.95, -82.20, 23.20], 
+  geodesic: false
+});
+print('Área de Estudio (La Habana):', laHabana);
+
+
+
+var miCapaLaHabana = generarNDVIAnual(
+    laHabana,                       
+    2023,                          
+    'NDVI La Habana 2023'           
+);
+
+
+Map.centerObject(laHabana, 11);
+print('Resultado (Imagen ee.Image) para La Habana 2023:', miCapaLaHabana); 
+
+
