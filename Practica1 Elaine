@@ -33,8 +33,7 @@ var l8_clean = Landsat8.map(preprocess);
 var ndvi = l8_clean.map(function(image) {
 
   var ndviImage = image.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
-  return ndviImage.clip(Camagüey) 
-                  .copyProperties(image, ["system:time_start"]);
+  return ndviImage
 });
 
 
