@@ -51,3 +51,18 @@ var miCapaLaHabana = generarEVIAnual(
 
 Map.centerObject(laHabana, 11);
 print('Resultado (Imagen ee.Image) para La Habana 2023:', miCapaLaHabana); 
+
+var exportParams = {
+  image: miCapaLaHabana,
+  description:
+  'EVI_LaHabana_2023_Export' ,
+  fileNamePrefix: 'EVI_Habana_2023' ,
+  folder: 'GEE_Exports' ,
+  scale: 30,
+  region: laHabana,
+  fileFormat: 'GeoTIFF' ,
+  maxPixels: 1e13
+};
+
+Export.image.toDrive(exportParams);
+
