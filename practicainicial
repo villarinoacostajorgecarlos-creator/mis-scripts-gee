@@ -1,5 +1,6 @@
-//ejercicio 1
-//Client side 
+// Respuesta Ejercicio 1
+
+// Client Side 
  var calculator = function(a,b){
   print(a+b)
   print(a-b)
@@ -7,108 +8,111 @@
   print(a/b)
 };
 
-calculator (5,30)
+calculator (40,20)
 
-//Server side
-var a= ee.Number(5);
-var b= ee.Number(30);
-var sum= a.add(b);
-print(sum);
-var rest= a.subtract(b);
-print(rest);
-var divide= a.divide(b);
-print(divide);
-var multiply= a.multiply(b);
-print(multiply);
+// Server Side
+var a= ee.Number(40)
+var b= ee.Number(20)
 
-//Ejercicio 2
-//list, server side
-var year = ee.List(['2000', '2002', '2004', '2006', '2008', '2010', '2012', '2014', '2016', '2018', '2020']);
-print(year);
+var suma = a.add(b)
+print(suma)
+var resta = a.subtract(b)
+print(resta)
+var multiplicacion= a.multiply(b)
+print(multiplicacion)
+var division = a.divide(b)
+print(division)
 
 
-//list, client side
-var years = ['2000', '2001', '2002']
+// Respuesta Ejercicio 2
+
+// Sever Side
+var años = ee.List(['2000', '2002', '2004', '2006', '2008', '2010', '2012', '2014', '2016', '2018', '2020'])
+print(años)
+
+// Client Side
+var years = ['2004', '2009', '2014']
 print (years)
 
-//Ejercicio 3
-var listamodificada = year.set(2, 2005)
-print(listamodificada)
-var segundo = year.get(7)
-print(segundo)
-var nuevalista = year.add(2022)
-print(nuevalista)
-var listasinelemento = year.remove(3)
-print(listasinelemento)
-var listacortada = year.slice(4)
-print(listacortada)
-var listasplice = year.splice(3, 6)
-print(listasplice)
 
-//Ejercicio 4
-var dict= ee.Dictionary( {'name': 'Isabel', 'lastname': 'Guerrero Morgado' , 'birth': '13/10/2002', 'age':'23',
-           'hobbies': ['read', 'eat', 'sleep']});
-print (dict)
-var nombre =  dict.get('name')
-print(nombre)
-var actualizado = dict.set ('favorite food', 'spaghetti')
-print (actualizado)
-var claves = dict.keys ()
+// Respuesta Ejercicio 3
+var lista_modificada = años.set(1, '2001')
+print(lista_modificada)
+
+var segundo = años.get(2)
+print(segundo)
+
+var nueva_lista = años.add(2025)
+print(nueva_lista)
+
+var lista_sin_elemento = años.remove(6)
+print(lista_sin_elemento)
+
+var lista_corta = años.slice(4, 8)
+print(lista_corta)
+
+var lista_splice = años.splice(3, 6)
+print(lista_splice)
+
+
+// Respuesta Ejercicio 4
+var diccionario = ee.Dictionary( {'Provincia': 'Camagüey', 'Superficie': '15 386.16 km^2' , 'Población': '769 863', 'País':'Cuba',
+           'Municipios': ['Carlos Manuel de Céspedes', 'Esmeralda', 'Sierra de Cubitas', 'Minas', 'Nuevitas', 'Guáimaro','Sibanicú','Camagüey', 'Florida', 'Vertientes', 'Jimaguayú', 'Najasa', 'Santa Cruz del Sur']})
+print (diccionario)
+
+var extensión =  diccionario.get('Superficie')
+print(extensión)
+
+var nuevo_elemento = diccionario.set ('Población urbana', '603 841')
+print (nuevo_elemento)
+
+var claves = diccionario.keys ()
 print (claves)
-var valores = dict.values ()
+
+var valores = diccionario.values ()
 print (valores)
 
 
+// Respuesta Ejercicio 5
 
+var Camagüey = ee.Geometry.Point([-77.916, 21.383]).buffer(1000)
+var imagen = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+.filterBounds(Camagüey)
+.filterDate('2023-08-01', '2023-08-10')
+.first()
 
+Map.centerObject(Camagüey, 9)
+Map.addLayer(imagen, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'Imagen RGB')
 
+var estadisticas_zonales_transformadas = function(imagen, region, escala) {
+  var stats = imagen.reduceRegion({
+    reducer: ee.Reducer.mean()
+    .combine(ee.Reducer.min(),'', true)
+    .combine(ee.Reducer.max(),'', true),
+    geometry: region,
+    scale: escala,
+    maxPixels: 1e13
+})
 
+var claves = stats.keys()
+var valores = stats.values()
 
- var generarNDVIAnual = function(nombreDeRegion, anio, nombreDeCapa) {
+var nuevas_claves = claves.map(function(k) {
+  return ee.String(k).toUpperCase()
+  })
   
-  var fechaInicio = ee.String(anio.toString()).cat('-01-01');
-  var fechaFin = ee.String(anio.toString()).cat('-12-31');
+  var nuevos_valores = valores.map(function(v) {
+    return ee.Algorithms.If(
+      ee.Algorithms.IsEqual(v, null),
+      v,
+      ee.String(v)
+      )
+  })
   
-  var coleccionFiltrada = ee.ImageCollection(ee.ImageCollection("LANDSAT/LC08/C02/T1_L2"))
-    .filterDate(fechaInicio, fechaFin)
-    .filterBounds(nombreDeRegion)
-    .filterMetadata('CLOUD_COVER', 'less_than', 10)
-    var ndviColeccion = coleccionFiltrada.map(function(imagen) {
-    var ndvi = imagen.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI')
+  var resultado = ee.Dictionary.fromLists(nuevas_claves, nuevos_valores)
+  return resultado
+}
 
-    return ndvi;
-  });
+var resultado = estadisticas_zonales_transformadas(imagen, Camagüey, 10)
+print(resultado)
   
-  var ndviPromedio = ndviColeccion.median()
-    .clip(nombreDeRegion);
-    
-  var paleta = [
-    'FFFFFF', 'CE7E45', 'DF923D', 'F1B555', 'FCD163', '99B718', 
-    '74A901', '66A000', '529400', '3E8601', '207401', '056201' 
-  ];
-  
-  Map.addLayer(ndviPromedio, {min: 0, max: 0.8, palette: paleta}, nombreDeCapa);
-  
-  return ndviPromedio;
-};
-
-
-var laHabana = ee.Geometry.Rectangle({
-  coords: [-82.60, 22.95, -82.20, 23.20], 
-  geodesic: false
-});
-print('Área de Estudio (La Habana):', laHabana);
-
-
-
-var miCapaLaHabana = generarNDVIAnual(
-    laHabana,                       
-    2023,                          
-    'NDVI La Habana 2023'           
-);
-
-
-Map.centerObject(laHabana, 11);
-print('Resultado (Imagen ee.Image) para La Habana 2023:', miCapaLaHabana); 
-
-
