@@ -1,2 +1,3 @@
 // Práctica 1
 
+var coleccion = ee.ImageCollection(ee.ImageCollection("LANDSAT/LC08/C02/T1_L2"))
