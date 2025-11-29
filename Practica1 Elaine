@@ -15,30 +15,3 @@ var Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 .filterDate('2024-01-01', '2024-12-31')
 .filterMetadata('Cloud_Cover', 'less_than', 5)
 
-function preprocess(image) {
-  var cloudShadowBitMask = 1 << 3
-  var cloudsBitMask =1 << 5
-  var qa = image.select('QA_PIXEL')
-  var mask = qa.bitwiseAnd(cloudShadowBitMask).eq(0)
-               .and(qa.bitwiseAnd(cloudsBitMask).eq(0));
-  
-  var opticalBands = image.select(['SR_B4', 'SR_B5']) 
-                          .multiply(0.0000275).add(-0.2);
-  
-  return opticalBands.updateMask(mask).copyProperties(image, ["system:time_start"]);
-}
-
-var l8_clean = Landsat8.map(preprocess);
-
-var ndvi = l8_clean.map(function(image) {
-
-  var ndviImage = image.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
-  return ndviImage
-});
-
-
-var ndvi_median = ndvi.median();
-
-Map.centerObject(Camagüey, 8);
-Map.addLayer(ndvi_median, {min: 0, max: 1, palette: ['white', 'green']}, 'NDVI - Camagüey');
-Map.addLayer(Camagüey, {color: 'red'}, 'Límite Camagüey');
