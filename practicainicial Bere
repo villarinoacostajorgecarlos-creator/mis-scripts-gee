@@ -1,0 +1,106 @@
+// Respuesta del Ejercicio 1
+
+// Client Side 
+ var calculator = function(a,b){
+  print(a+b)
+  print(a-b)
+  print(a*b)
+  print(a/b)
+};
+
+calculator (62,28)
+
+// Server Side
+var a= ee.Number(62)
+var b= ee.Number(28)
+
+var adicion = a.add(b)
+print(adicion)
+var sustraccion = a.subtract(b)
+print(sustraccion)
+var multiplicacion= a.multiply(b)
+print(multiplicacion)
+var division = a.divide(b)
+print(division)
+
+
+// Respuesta del Ejercicio 2
+
+// Sever Side
+var años = ee.List(['2000', '2002', '2004', '2006', '2008', '2010', '2012', '2014', '2016', '2018', '2020'])
+print(años)
+
+// Client Side
+var years = ['2003', '20012', '2018']
+print (years)
+
+
+// Respuesta Ejercicio 3
+var lista_modificada = años.set(8, '2004')
+print(lista_modificada)
+
+var segundo = años.get(4)
+print(segundo)
+
+var nueva_lista = años.add(2024)
+print(nueva_lista)
+
+var lista_sin_elemento = años.remove(4)
+print(lista_sin_elemento)
+
+var lista_corta = años.slice(5, 9)
+print(lista_corta)
+
+var lista_splice = años.splice(4, 8)
+print(lista_splice)
+
+
+// Respuesta del Ejercicio 4
+var diccionario = ee.Dictionary( {'Provincia': 'Matanzas', 'Superficie': '12 032 km^2','Region':'Occidental','País':'Cuba',
+           'Municipio': 'Perico'})
+print (diccionario)
+
+var extensión =  diccionario.get('Municipio')
+print(extensión)
+
+var nuevo_elemento = diccionario.set ('Población', '694 476')
+print (nuevo_elemento)
+
+var claves = diccionario.keys ()
+print (claves)
+
+var valores = diccionario.values ()
+print (valores)
+
+
+// Respuesta del Ejercicio 5
+
+// Función para extraer fechas únicas de una colección de imágenes
+var extraerFechasUnicas = function(coleccion) {
+  // Mapea cada imagen a un Feature con la fecha formateada
+  var fechas = coleccion.map(function(imagen) {
+    return ee.Feature(null, {
+      'fecha': imagen.date().format('YYYY-MM-dd')
+    });
+  });
+  
+  // Elimina fechas duplicadas
+  var fechasUnicas = fechas.distinct(['fecha']);
+  return fechasUnicas;
+};
+
+// Ejemplo de uso con Sentinel-2
+
+var punto = ee.Geometry.Point([-77.0, 21.5]); // Cambia por tu región
+var coleccionS2 = ee.ImageCollection('COPERNICUS/S2')
+  .filterBounds(punto)
+  .filterDate('2022-01-01', '2022-12-31');
+
+var fechas = extraerFechasUnicas(coleccionS2);
+print('Fechas únicas disponibles:', fechas);
+
+Export.table.toDrive({
+  collection: fechas,
+  description: 'Fechas_Sentinel2',
+  fileFormat: 'CSV'
+});
