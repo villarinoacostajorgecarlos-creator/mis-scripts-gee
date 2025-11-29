@@ -6,12 +6,35 @@ var Camagüey = provincias
 .filter(ee.Filter.eq('ADM0_NAME', 'Cuba'))
 .filter(ee.Filter.eq('ADM1_NAME', 'Camaguey'))
 
-
 Map.centerObject(Camagüey, 8)
 Map.addLayer(Camagüey, {color: 'red'}, 'Camagüey')
 
-var Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-.filterBounds(Camagüey)
-.filterDate('2024-01-01', '2024-12-31')
-.filterMetadata('Cloud_Cover', 'less_than', 5)
+var coleccionFiltrada = ee.ImageCollection(ee.ImageCollection("LANDSAT/LC08/C02/T1_L2"))
+    .filterDate(fechaInicio, fechaFin)
+    .filterBounds(Camagüey)
+    .filterMetadata('CLOUD_COVER', 'less_than', 5)
+    var ndviColeccion = coleccionFiltrada.map(function(imagen) {
+    var ndvi = imagen.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI')
+
+    return ndvi;
+  });
+  
+  var ndviPromedio = ndviColeccion.median()
+    .clip(Camagüey);
+    
+  var paleta = [
+    'FFFFFF', 'CE7E45', 'DF923D', 'F1B555', 'FCD163', '99B718', 
+    '74A901', '66A000', '529400', '3E8601', '207401', '056201' 
+  ];
+  
+  Map.addLayer(ndviPromedio, {min: 0, max: 0.8, palette: paleta}, nombreDeCapa);
+  
+  return ndviPromedio;
+};
+
+
+
+
+
+
 
