@@ -1,4 +1,7 @@
-//ejercicio 1
+//Práctica Inicial Jorge Carlos Villariño Acosta (CUJAE)
+
+
+//Ejercicio 1
 //Client side 
  var calculator = function(a,b){
   print(a+b)
@@ -7,11 +10,11 @@
   print(a/b)
 };
 
-calculator (5,30)
+calculator (8,64)
 
 //Server side
-var a= ee.Number(5);
-var b= ee.Number(30);
+var a= ee.Number(8);
+var b= ee.Number(64);
 var sum= a.add(b);
 print(sum);
 var rest= a.subtract(b);
@@ -21,6 +24,8 @@ print(divide);
 var multiply= a.multiply(b);
 print(multiply);
 
+
+
 //Ejercicio 2
 //list, server side
 var year = ee.List(['2000', '2002', '2004', '2006', '2008', '2010', '2012', '2014', '2016', '2018', '2020']);
@@ -28,30 +33,34 @@ print(year);
 
 
 //list, client side
-var years = ['2000', '2001', '2002']
+var years = ['2008', '2010', '2012']
 print (years)
 
+
+
 //Ejercicio 3
-var listamodificada = year.set(2, 2005)
+var listamodificada = year.set(4, 2008)
 print(listamodificada)
-var segundo = year.get(7)
+var segundo = year.get(8)
 print(segundo)
-var nuevalista = year.add(2022)
+var nuevalista = year.add(2024)
 print(nuevalista)
-var listasinelemento = year.remove(3)
+var listasinelemento = year.remove(2)
 print(listasinelemento)
-var listacortada = year.slice(4)
+var listacortada = year.slice(7)
 print(listacortada)
-var listasplice = year.splice(3, 6)
+var listasplice = year.splice(1, 5)
 print(listasplice)
 
+
+
 //Ejercicio 4
-var dict= ee.Dictionary( {'name': 'Isabel', 'lastname': 'Guerrero Morgado' , 'birth': '13/10/2002', 'age':'23',
-           'hobbies': ['read', 'eat', 'sleep']});
+var dict= ee.Dictionary( {'name': 'Jorge', 'lastname': 'Villariño Acosta' , 'birth': '24/11/2003', 'age':'22',
+           'hobbies': ['read', 'write', 'listen to music']});
 print (dict)
 var nombre =  dict.get('name')
 print(nombre)
-var actualizado = dict.set ('favorite food', 'spaghetti')
+var actualizado = dict.set ('favorite book', 'To the lighthouse')
 print (actualizado)
 var claves = dict.keys ()
 print (claves)
@@ -60,10 +69,7 @@ print (valores)
 
 
 
-
-
-
-
+//Ejercicio 5
  var generarNDVIAnual = function(nombreDeRegion, anio, nombreDeCapa) {
   
   var fechaInicio = ee.String(anio.toString()).cat('-01-01');
@@ -92,21 +98,17 @@ print (valores)
   return ndviPromedio;
 };
 
-
 var laHabana = ee.Geometry.Rectangle({
   coords: [-82.60, 22.95, -82.20, 23.20], 
   geodesic: false
 });
 print('Área de Estudio (La Habana):', laHabana);
 
-
-
 var miCapaLaHabana = generarNDVIAnual(
     laHabana,                       
     2023,                          
     'NDVI La Habana 2023'           
 );
-
 
 Map.centerObject(laHabana, 11);
 print('Resultado (Imagen ee.Image) para La Habana 2023:', miCapaLaHabana); 
