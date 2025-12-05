@@ -1,0 +1,9 @@
+var imageVisParam = {"opacity":1,"bands":["SR_B4","SR_B3","SR_B2"],"min":7785.65,"max":10670.85,"gamma":1},
+    imageVisParam1 = {"opacity":1,"bands":["nd"],"min":-0.018647877206526477,"max":0.41023567320607257,"palette":["2420ff","ffffff","68ff6d","017500"]},
+    imageVisParam2 = {"opacity":1,"bands":["EMM"],"min":0.9863539026670816,"max":0.9891029648747057,"gamma":1},
+    imageVisParam3 = {"opacity":1,"bands":["ST_B10"],"min":299.07500414000003,"max":321.74502179,"palette":["0c29ff","ffffff","00ff15"]},
+    imageVisParam4 = {"opacity":1,"bands":["LST"],"min":27.397225209103603,"max":42.757856541246916,"palette":["1836ff","12ff2b","fffc0e","ff1708"]},
+    imageVisParam5 = {"opacity":1,"bands":["LST"],"min":-2.016656992187903,"max":2.268951360950608,"palette":["0c2bff","32ff14","ffdb0e","8a0800"]},
+    imageVisParam6 = {"opacity":1,"bands":["UTFVI"],"min":-0.15,"max":0.15,"palette":["313695","74add1","fed976","feb24c","fd8d3c","fc4e2a","e31a1c","b10026"]};
+    
+    
