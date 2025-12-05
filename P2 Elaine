@@ -44,7 +44,7 @@ var image = ee.ImageCollection("LANDSAT/LC09/C02/T1_L2")
             .median()
             .clip(ROI)
             
-Map.addLayer(image, imageVisParam, 'Image RGB: Nuevitas ' )
+Map.addLayer(image, imageVisParam, 'Image RGB: Camaguey' )
 Map.centerObject(ROI,10)
 
 // Land Surface Temperature (LST) with LANDSAT 9
@@ -193,8 +193,6 @@ var image = ee.ImageCollection("LANDSAT/LC09/C02/T1_L2")
             .map(addLST)
             
 print(image.limit(10))
-
-Map.addLayer(image.first().select('LST'), {min: 20, max: 45, palette: ['blue', 'green', 'red']}, 'LST primera imagen')
 
 
 var chart = ui.Chart.image.series({
