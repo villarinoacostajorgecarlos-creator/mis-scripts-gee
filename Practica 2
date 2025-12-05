@@ -241,7 +241,9 @@ var std_lst = ee.Number(LST.reduceRegion({
 print(std_lst, 'Std_LST')
 
 var UHI = LST.subtract(mean_lst).divide(std_lst)
-
+var imageVisParam5 = {
+  band: LST
+};
 Map.addLayer(UHI, imageVisParam5 , 'UHI')
 
 
