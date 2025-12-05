@@ -1,5 +1,6 @@
 // Define Region of Interest (ROI)
 
+
 // Load vector data
 var vectorData = ee.FeatureCollection('FAO/GAUL/2015/level2');
 
