@@ -240,23 +240,3 @@ palette:['313695', '74add1', 'fed976', 'feb24c', 'fd8d3c', 'fc4e2a', 'e31a1c',
 }
 
 Map.addLayer(UFTVI , utfvi_vis , 'UTFVI')
-
-
-
-var list = image.toList(image.size());
-var n = list.size().getInfo();  
-
-for (var i = 0; i < n; i++) {
-  var img = ee.Image(list.get(i));
-  var id = img.id().getInfo(); 
-
-
-  Export.image.toDrive({
-    image: img.select(['NDVI','FV','EMM','LST','UHI','Thermal']), 
-    description: 'Boyeros_' + id,  
-    folder: 'gee',               
-    region: ROI,                  
-    scale: 30,                    
-    maxPixels: 1e13               
-  });
-}
