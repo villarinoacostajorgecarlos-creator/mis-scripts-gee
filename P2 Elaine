@@ -245,4 +245,4 @@ Map.addLayer(UFTVI , utfvi_vis , 'UTFVI')
 
 
 // Export and Analyze Results
-// Export.image.toDrive(image, description, folder, fileNamePrefix, dimensions, region, scale, crs, crsTransform, maxPixels, shardSize, fileDimensions, skipEmptyTiles, fileFormat, formatOptions, priority)
+// Export.image.toDrive
