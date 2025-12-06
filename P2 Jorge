@@ -243,5 +243,20 @@ Map.addLayer(UFTVI , utfvi_vis , 'UTFVI')
 
 
 
-// Export and Analyze Results
-// Export.image.toDrive(image, description, folder, fileNamePrefix, dimensions, region, scale, crs, crsTransform, maxPixels, shardSize, fileDimensions, skipEmptyTiles, fileFormat, formatOptions, priority)
+var list = image.toList(image.size());
+var n = list.size().getInfo();  
+
+for (var i = 0; i < n; i++) {
+  var img = ee.Image(list.get(i));
+  var id = img.id().getInfo(); 
+
+
+  Export.image.toDrive({
+    image: img.select(['NDVI','FV','EMM','LST','UHI','Thermal']), 
+    description: 'Boyeros_' + id,  
+    folder: 'gee',               
+    region: ROI,                  
+    scale: 30,                    
+    maxPixels: 1e13               
+  });
+}
